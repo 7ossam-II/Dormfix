@@ -42,7 +42,7 @@ function readForm(body = {}) {
 }
 
 // Returns the request if the current user may see it. Otherwise sends 404 and returns null.
-// Students get 404 (not 403) for other people's requests, so they cannot even tell they exist.
+// Students get 404 (not 403) for other people's requests, so they cannot tell the request exists.
 function findVisible(req, res) {
   const request = db.prepare(`${SELECT_REQUEST} WHERE r.id = ?`).get(req.params.id);
   if (!request || (req.user.role !== 'admin' && request.user_id !== req.user.id)) {

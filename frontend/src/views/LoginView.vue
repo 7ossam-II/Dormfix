@@ -10,7 +10,7 @@ const formRef = ref();
 const loading = ref(false);
 const form = reactive({ email: '', password: '' });
 
-// Same checks the server does, so mistakes are caught before a request is sent.
+// The server checks these too.
 const rules = {
   email: [
     { required: true, message: 'Email is required', trigger: 'blur' },
@@ -34,9 +34,7 @@ async function submit() {
     setSession(res.data.token, res.data.user);
     ElMessage.success(`Welcome back, ${res.data.user.name}`);
     router.push('/requests');
-  } catch {
-    // The API client already showed the server message as a toast.
-  } finally {
+  } catch {} finally {
     loading.value = false;
   }
 }

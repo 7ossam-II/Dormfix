@@ -1,4 +1,4 @@
-// Register, log in, and "who am I". Logging out is done on the frontend by deleting the token.
+// Register, log in and get the current user.
 const router = require('express').Router();
 const bcrypt = require('bcryptjs');
 const db = require('../db');

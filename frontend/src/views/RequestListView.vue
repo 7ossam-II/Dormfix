@@ -30,7 +30,7 @@ function priorityType(priority) {
   return { high: 'danger', medium: 'warning', low: 'info' }[priority] || 'info';
 }
 
-// Only non-empty filters go into the query string; the server does the filtering.
+// Send only the filters that are filled in.
 async function load() {
   loading.value = true;
   try {
@@ -38,9 +38,7 @@ async function load() {
     for (const [key, value] of Object.entries(filters)) if (value !== '' && value != null) params[key] = value;
     const res = await client.get('/requests', { params });
     rows.value = res.data;
-  } catch {
-    // toast already shown by the API client
-  } finally {
+  } catch {} finally {
     loading.value = false;
   }
 }
@@ -71,9 +69,7 @@ async function remove(row) {
     await client.delete(`/requests/${row.id}`);
     ElMessage.success('Request deleted');
     load();
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 onMounted(async () => {

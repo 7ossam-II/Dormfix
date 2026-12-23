@@ -18,9 +18,7 @@ async function load() {
   try {
     const res = await client.get('/users', { params: q.value ? { q: q.value } : {} });
     users.value = res.data;
-  } catch {
-    // toast already shown by the API client
-  } finally {
+  } catch {} finally {
     loading.value = false;
   }
 }
@@ -34,9 +32,7 @@ async function changeRole(row, role) {
     const res = await client.patch(`/users/${row.id}`, { role });
     replaceRow(res.data);
     ElMessage.success(`${row.name} is now ${role}`);
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 async function toggleBlock(row) {
@@ -44,9 +40,7 @@ async function toggleBlock(row) {
     const res = await client.patch(`/users/${row.id}`, { is_blocked: !row.is_blocked });
     replaceRow(res.data);
     ElMessage.success(res.data.is_blocked ? `${row.name} blocked` : `${row.name} unblocked`);
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 async function remove(row) {
@@ -63,9 +57,7 @@ async function remove(row) {
     await client.delete(`/users/${row.id}`);
     ElMessage.success('User deleted');
     load();
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 onMounted(load);

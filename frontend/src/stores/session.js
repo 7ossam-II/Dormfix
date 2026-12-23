@@ -23,7 +23,7 @@ export function setUser(user) {
   localStorage.setItem(USER_KEY, JSON.stringify(user));
 }
 
-// Logging out is purely frontend work: forget the token and the user.
+// Log out: forget the token and the user.
 export function clearSession() {
   session.token = '';
   session.user = null;

@@ -52,9 +52,7 @@ async function submit() {
     setSession(res.data.token, res.data.user);
     ElMessage.success('Account created, welcome to DormFix');
     router.push('/requests');
-  } catch {
-    // The API client already showed the server message as a toast.
-  } finally {
+  } catch {} finally {
     loading.value = false;
   }
 }

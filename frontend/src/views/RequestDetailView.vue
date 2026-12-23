@@ -39,16 +39,13 @@ const canEdit = computed(
 async function load() {
   loading.value = true;
   try {
-    // Open the request first: if it is not visible, only this one call fails and
-    // the client shows exactly one toast. Comments are fetched afterwards.
+    // Load the request first, so a missing request shows only one error.
     const r = await client.get(`/requests/${route.params.id}`);
     request.value = r.data;
     newStatus.value = r.data.status;
     const c = await client.get(`/requests/${route.params.id}/comments`);
     comments.value = c.data;
   } catch {
-    // The request cannot be opened (deleted, or not ours). The API client already
-    // showed the single error toast; here we only navigate back to the list.
     router.push('/requests');
   } finally {
     loading.value = false;
@@ -61,9 +58,7 @@ async function updateStatus() {
     const res = await client.patch(`/requests/${route.params.id}/status`, { status: newStatus.value });
     request.value = res.data;
     ElMessage.success(`Status changed to ${statusLabel(res.data.status)}`);
-  } catch {
-    // toast already shown by the API client
-  } finally {
+  } catch {} finally {
     updating.value = false;
   }
 }
@@ -82,9 +77,7 @@ async function cancelRequest() {
     await client.delete(`/requests/${route.params.id}`);
     ElMessage.success('Request cancelled');
     router.push('/requests');
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 async function addComment() {
@@ -97,9 +90,7 @@ async function addComment() {
     const res = await client.post(`/requests/${route.params.id}/comments`, { content: newComment.value });
     comments.value.push(res.data);
     newComment.value = '';
-  } catch {
-    // toast already shown by the API client
-  } finally {
+  } catch {} finally {
     posting.value = false;
   }
 }
@@ -118,9 +109,7 @@ async function deleteComment(comment) {
     await client.delete(`/comments/${comment.id}`);
     comments.value = comments.value.filter((c) => c.id !== comment.id);
     ElMessage.success('Comment deleted');
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 onMounted(load);

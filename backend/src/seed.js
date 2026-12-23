@@ -1,4 +1,4 @@
-// Demo data so the app can be used and demonstrated right after the first start.
+// Demo data for the first start.
 const bcrypt = require('bcryptjs');
 
 module.exports = function seed(db) {

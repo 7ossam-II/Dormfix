@@ -25,7 +25,7 @@ const form = reactive({
   priority: 'medium',
 });
 
-// Mirrors readForm() on the server so the user sees mistakes immediately.
+// The server checks these too.
 const rules = {
   title: [
     { required: true, message: 'Title is required', trigger: 'blur' },
@@ -45,7 +45,7 @@ async function loadRooms(buildingId) {
   rooms.value = res.data;
 }
 
-// Changing the building invalidates a room chosen from the old building.
+// Clear the room when the building changes.
 watch(
   () => form.building_id,
   async (buildingId) => {
@@ -74,9 +74,7 @@ async function submit() {
       : await client.post('/requests', payload);
     ElMessage.success(isEdit.value ? 'Request updated' : 'Request submitted');
     router.push(`/requests/${res.data.id}`);
-  } catch {
-    // toast already shown by the API client
-  } finally {
+  } catch {} finally {
     saving.value = false;
   }
 }

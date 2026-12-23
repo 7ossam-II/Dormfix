@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import { session, isAdmin } from './stores/session';
 import MainLayout from './layouts/MainLayout.vue';
 
-// Guest pages are outside the layout; everything else sits inside it and needs a token.
+// Login and register are outside the layout. All other pages need a login.
 const routes = [
   { path: '/login', component: () => import('./views/LoginView.vue'), meta: { guest: true } },
   { path: '/register', component: () => import('./views/RegisterView.vue'), meta: { guest: true } },
@@ -20,14 +20,13 @@ const routes = [
       { path: 'admin/users', name: 'users', component: () => import('./views/UsersView.vue'), meta: { admin: true } },
     ],
   },
-  // Unknown URLs fall back to the request list.
+  // Unknown URLs go to the request list.
   { path: '/:pathMatch(.*)*', redirect: '/requests' },
 ];
 
 const router = createRouter({ history: createWebHistory(), routes });
 
-// Route guards: no token -> login; already logged in -> away from guest pages;
-// admin-only pages -> back to the list for students.
+// Guests go to login, and students cannot open admin pages.
 router.beforeEach((to) => {
   if (!to.meta.guest && !session.token) return '/login';
   if (to.meta.guest && session.token) return '/requests';

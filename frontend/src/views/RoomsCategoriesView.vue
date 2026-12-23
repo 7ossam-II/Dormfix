@@ -52,9 +52,7 @@ async function addBuilding() {
     newBuilding.value = '';
     ElMessage.success('Building added');
     loadBuildings();
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 function openRename(building) {
@@ -69,9 +67,7 @@ async function saveRename() {
     renameVisible.value = false;
     ElMessage.success('Building renamed');
     loadBuildings();
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 async function deleteBuilding(building) {
@@ -89,9 +85,7 @@ async function deleteBuilding(building) {
     ElMessage.success('Building deleted');
     await loadBuildings();
     loadRooms();
-  } catch {
-    // Refused (still has rooms): keep the selected building so the admin stays in context.
-  }
+  } catch {}
 }
 
 async function addRoom() {
@@ -102,9 +96,7 @@ async function addRoom() {
     ElMessage.success('Room added');
     loadRooms();
     loadBuildings();
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 async function deleteRoom(room) {
@@ -122,9 +114,7 @@ async function deleteRoom(room) {
     ElMessage.success('Room deleted');
     loadRooms();
     loadBuildings();
-  } catch {
-    // Refused (a request still uses this room): keep the selected building.
-  }
+  } catch {}
 }
 
 async function addCategory() {
@@ -134,9 +124,7 @@ async function addCategory() {
     newCategory.value = '';
     ElMessage.success('Category added');
     loadCategories();
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 async function deleteCategory(category) {
@@ -153,9 +141,7 @@ async function deleteCategory(category) {
     await client.delete(`/categories/${category.id}`);
     ElMessage.success('Category deleted');
     loadCategories();
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 }
 
 onMounted(async () => {

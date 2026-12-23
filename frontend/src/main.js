@@ -7,8 +7,7 @@ import client from './api/client';
 import { session, setUser, clearSession } from './stores/session';
 import './styles.css';
 
-// A stored token may be expired or the account may have changed: ask the server
-// who we are before the first page renders.
+// Check that the saved token still works.
 if (session.token) {
   client
     .get('/auth/me')

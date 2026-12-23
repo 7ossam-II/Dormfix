@@ -16,7 +16,7 @@ const STATUS_LABELS = {
   rejected: 'Rejected',
 };
 
-// Same colours as the status tags in the tables, so chart and tables agree.
+// Same colours as the status tags in the tables.
 const STATUS_COLORS = {
   pending: '#e6a23c',
   in_progress: '#409eff',
@@ -74,9 +74,7 @@ onMounted(async () => {
     stats.value = res.data;
     renderCharts();
     window.addEventListener('resize', resize);
-  } catch {
-    // toast already shown by the API client
-  }
+  } catch {}
 });
 
 onBeforeUnmount(() => {

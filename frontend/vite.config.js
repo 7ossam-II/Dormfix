@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
-// The dev server talks to the Express API through a proxy, so the browser
-// only ever sees one origin (http://localhost:5173) and no CORS setup is needed.
+// Send /api calls to the backend.
 export default defineConfig({
   plugins: [vue()],
   server: {

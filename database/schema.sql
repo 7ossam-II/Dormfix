@@ -1,6 +1,5 @@
 -- DormFix: Dormitory Maintenance Request System
--- Database schema (SQLite). 6 tables, 3rd Normal Form, foreign keys enforced.
--- SQLite only enforces foreign keys when this pragma is on (the backend turns it on for every connection).
+-- SQLite checks foreign keys only when this is on.
 PRAGMA foreign_keys = ON;
 
 -- Everyone who can log in. role decides what they can see (RBAC).
