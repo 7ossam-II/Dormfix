@@ -16,6 +16,14 @@ const STATUS_LABELS = {
   rejected: 'Rejected',
 };
 
+// Same colours as the status tags in the tables, so chart and tables agree.
+const STATUS_COLORS = {
+  pending: '#e6a23c',
+  in_progress: '#409eff',
+  resolved: '#67c23a',
+  rejected: '#f56c6c',
+};
+
 function count(status) {
   return stats.value?.byStatus.find((s) => s.name === status)?.value || 0;
 }
@@ -34,8 +42,12 @@ function renderCharts() {
         type: 'pie',
         radius: '58%',
         center: ['50%', '48%'],
-        data: stats.value.byStatus.map((s) => ({ name: STATUS_LABELS[s.name] || s.name, value: s.value })),
-        label: { formatter: '{b}: {c} ({d}%)' },
+        data: stats.value.byStatus.map((s) => ({
+          name: STATUS_LABELS[s.name] || s.name,
+          value: s.value,
+          itemStyle: { color: STATUS_COLORS[s.name] || '#909399' },
+        })),
+        label: { position: 'inside', formatter: '{c}', color: '#fff', fontSize: 12 },
       },
     ],
   });
