@@ -106,30 +106,32 @@ onMounted(async () => {
       </div>
 
       <el-table :data="rows" v-loading="loading" empty-text="No requests found" class="request-table">
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="title" label="Title" width="320" />
-        <el-table-column label="Room" width="220">
+        <el-table-column prop="id" label="ID" width="60" />
+        <el-table-column prop="title" label="Title" min-width="200" show-overflow-tooltip />
+        <el-table-column label="Room" width="150" show-overflow-tooltip>
           <template #default="{ row }">{{ row.building_name }} · {{ row.room_number }}</template>
         </el-table-column>
-        <el-table-column prop="category_name" label="Category" width="180" />
-        <el-table-column label="Priority" width="120">
+        <el-table-column prop="category_name" label="Category" width="120" show-overflow-tooltip />
+        <el-table-column label="Priority" width="90">
           <template #default="{ row }">
             <el-tag class="fade-tag" :type="priorityType(row.priority)" size="small">{{ row.priority }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="Status" width="140">
+        <el-table-column label="Status" width="110">
           <template #default="{ row }">
             <el-tag class="fade-tag" :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="Created" width="200">
+        <el-table-column label="Created" width="140">
           <template #default="{ row }">{{ fmtDate(row.created_at) }}</template>
         </el-table-column>
-        <el-table-column label="Actions" width="220">
+        <el-table-column label="Actions" width="150">
           <template #default="{ row }">
-            <el-button link type="primary" size="small" @click="router.push(`/requests/${row.id}`)">View</el-button>
-            <el-button v-if="canEdit(row)" link type="primary" size="small" @click="router.push(`/requests/${row.id}/edit`)">Edit</el-button>
-            <el-button link type="danger" size="small" @click="remove(row)">{{ isAdmin ? 'Delete' : 'Cancel' }}</el-button>
+            <el-space :size="8" wrap>
+              <el-button link type="primary" size="small" @click="router.push(`/requests/${row.id}`)">View</el-button>
+              <el-button v-if="canEdit(row)" link type="primary" size="small" @click="router.push(`/requests/${row.id}/edit`)">Edit</el-button>
+              <el-button link type="danger" size="small" @click="remove(row)">{{ isAdmin ? 'Delete' : 'Cancel' }}</el-button>
+            </el-space>
           </template>
         </el-table-column>
       </el-table>
