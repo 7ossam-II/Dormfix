@@ -25,3 +25,16 @@ body {
 .card + .card {
   margin-top: 16px;
 }
+
+/* Status and priority tags fade in when a table repaints. */
+.fade-tag {
+  animation: tag-fade 0.45s ease;
+}
+@keyframes tag-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
