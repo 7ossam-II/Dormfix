@@ -26,15 +26,8 @@ body {
   margin-top: 16px;
 }
 
-/* Status and priority tags fade in when a table repaints. */
+/* Tags render immediately: a fade-in restarted on every table repaint and
+   made the tags flash blank for a moment. Keep the class, drop the animation. */
 .fade-tag {
-  animation: tag-fade 0.45s ease;
-}
-@keyframes tag-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  animation: none;
 }
