@@ -99,6 +99,25 @@ async function addRoom() {
   } catch {}
 }
 
+async function editRoom(room) {
+  let number;
+  try {
+    const { value } = await ElMessageBox.prompt('Room number', 'Edit room', {
+      inputValue: room.room_number,
+      confirmButtonText: 'Save',
+      cancelButtonText: 'Cancel',
+    });
+    number = value;
+  } catch {
+    return;
+  }
+  try {
+    await client.put(`/rooms/${room.id}`, { building_id: room.building_id, room_number: number });
+    ElMessage.success('Room updated');
+    loadRooms();
+  } catch {}
+}
+
 async function deleteRoom(room) {
   try {
     await ElMessageBox.confirm(`Delete room ${room.room_number}?`, 'Are you sure?', {
@@ -182,8 +201,9 @@ onMounted(async () => {
           </div>
           <el-table :data="rooms" size="small">
             <el-table-column prop="room_number" label="Room number" />
-            <el-table-column label="Actions" width="90">
+            <el-table-column label="Actions" width="120">
               <template #default="{ row }">
+                <el-button link type="primary" size="small" @click="editRoom(row)">Edit</el-button>
                 <el-button link type="danger" size="small" @click="deleteRoom(row)">Delete</el-button>
               </template>
             </el-table-column>

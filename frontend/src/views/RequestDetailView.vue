@@ -128,9 +128,10 @@ onMounted(load);
           <el-descriptions-item label="Priority">
             <el-tag class="fade-tag" :type="priorityType(request.priority)" size="small">{{ request.priority }}</el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="Status">
+          <el-descriptions-item label="Status" :span="2">
             <el-tag class="fade-tag" :type="statusType(request.status)" size="small">{{ statusLabel(request.status) }}</el-tag>
           </el-descriptions-item>
+          <el-descriptions-item label="Created">{{ fmtDate(request.created_at) }}</el-descriptions-item>
           <el-descriptions-item label="Updated">{{ fmtDate(request.updated_at) }}</el-descriptions-item>
           <el-descriptions-item label="Description" :span="2">{{ request.description }}</el-descriptions-item>
         </el-descriptions>

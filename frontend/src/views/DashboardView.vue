@@ -29,6 +29,7 @@ function count(status) {
 }
 const pending = computed(() => count('pending'));
 const inProgress = computed(() => count('in_progress'));
+const resolved = computed(() => count('resolved'));
 
 function renderCharts() {
   if (!stats.value) return;
@@ -87,20 +88,13 @@ onBeforeUnmount(() => {
 <template>
   <div class="page">
     <h2 class="page-title">Dashboard</h2>
-    <el-row :gutter="16">
-      <el-col :span="6">
-        <el-card class="stat"><div class="num">{{ stats?.totalRequests ?? '—' }}</div><div class="lbl">Total requests</div></el-card>
-      </el-col>
-      <el-col :span="6">
-        <el-card class="stat"><div class="num">{{ stats?.totalStudents ?? '—' }}</div><div class="lbl">Students</div></el-card>
-      </el-col>
-      <el-col :span="6">
-        <el-card class="stat"><div class="num">{{ pending }}</div><div class="lbl">Pending</div></el-card>
-      </el-col>
-      <el-col :span="6">
-        <el-card class="stat"><div class="num">{{ inProgress }}</div><div class="lbl">In progress</div></el-card>
-      </el-col>
-    </el-row>
+    <div class="stats">
+      <el-card class="stat"><div class="num">{{ stats?.totalRequests ?? '—' }}</div><div class="lbl">Total requests</div></el-card>
+      <el-card class="stat"><div class="num">{{ stats?.totalStudents ?? '—' }}</div><div class="lbl">Students</div></el-card>
+      <el-card class="stat"><div class="num">{{ pending }}</div><div class="lbl">Pending</div></el-card>
+      <el-card class="stat"><div class="num">{{ inProgress }}</div><div class="lbl">In progress</div></el-card>
+      <el-card class="stat"><div class="num">{{ resolved }}</div><div class="lbl">Resolved</div></el-card>
+    </div>
     <el-row :gutter="16" class="charts">
       <el-col :span="12"><el-card><div ref="pieEl" class="chart"></div></el-card></el-col>
       <el-col :span="12"><el-card><div ref="barEl" class="chart"></div></el-card></el-col>
@@ -109,6 +103,11 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
 .stat {
   text-align: center;
 }

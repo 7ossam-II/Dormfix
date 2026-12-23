@@ -33,7 +33,7 @@ async function submit() {
     const res = await client.post('/auth/login', form);
     setSession(res.data.token, res.data.user);
     ElMessage.success(`Welcome back, ${res.data.user.name}`);
-    router.push('/requests');
+    router.push(res.data.user.role === 'admin' ? '/admin/dashboard' : '/requests');
   } catch {} finally {
     loading.value = false;
   }
