@@ -116,7 +116,7 @@ by foreign keys, duplicate email/room).
 ## Documentation
 
 - `docs/D3_Test_Report.docx` — integration test report (43 checks, runs A/B/C, 5 fixed defects)
-- `docs/D4_Presentation.pptx` — 12-page defense slides
+- `docs/D4_Presentation.pptx` — 13-page defense slides
 - `docs/screenshots/` — app screenshots at 1280px used by the reports
 - `docs/code_screenshots/` — key frontend source excerpts
 - `docs/diagrams/`, SRS and design report — Hossam's design deliverables
