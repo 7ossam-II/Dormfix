@@ -41,13 +41,13 @@ const canEdit = computed(
 async function load() {
   loading.value = true;
   try {
-    const [r, c] = await Promise.all([
-      client.get(`/requests/${route.params.id}`),
-      client.get(`/requests/${route.params.id}/comments`),
-    ]);
+    // Open the request first: if it is not visible, only this one call fails and
+    // the client shows exactly one toast. Comments are fetched afterwards.
+    const r = await client.get(`/requests/${route.params.id}`);
     request.value = r.data;
-    comments.value = c.data;
     newStatus.value = r.data.status;
+    const c = await client.get(`/requests/${route.params.id}/comments`);
+    comments.value = c.data;
   } catch {
     // The request cannot be opened (deleted, or not ours). The API client already
     // showed the single error toast; here we only navigate back to the list.
