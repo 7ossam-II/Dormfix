@@ -10,6 +10,7 @@ app.use('/api/comments', require('./routes/comments'));
 app.use('/api/buildings', require('./routes/buildings'));
 app.use('/api/rooms', require('./routes/rooms'));
 app.use('/api/categories', require('./routes/categories'));
+app.use('/api/users', require('./routes/users'));
 
 // Any other /api path does not exist.
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
