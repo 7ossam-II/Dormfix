@@ -48,9 +48,9 @@ async function load() {
     request.value = r.data;
     comments.value = c.data;
     newStatus.value = r.data.status;
-  } catch (error) {
-    // The request cannot be opened (deleted, or not ours): report and go back.
-    ElMessage.error(error.response?.data?.error || 'Request not found');
+  } catch {
+    // The request cannot be opened (deleted, or not ours). The API client already
+    // showed the single error toast; here we only navigate back to the list.
     router.push('/requests');
   } finally {
     loading.value = false;
