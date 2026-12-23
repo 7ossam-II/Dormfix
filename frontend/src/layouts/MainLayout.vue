@@ -33,7 +33,8 @@ function logout() {
       </el-dropdown>
     </el-header>
     <el-main class="main">
-      <router-view />
+      <!-- The key makes Edit and New request separate pages, so the form always starts fresh. -->
+      <router-view :key="$route.path" />
     </el-main>
   </el-container>
 </template>

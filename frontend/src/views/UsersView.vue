@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import client from '../api/client';
+import { fmtDate } from '../utils/date';
 import { session } from '../stores/session';
 
 const users = ref([]);
@@ -10,9 +11,6 @@ const loading = ref(false);
 
 function isSelf(row) {
   return row.id === session.user?.id;
-}
-function fmtDate(value) {
-  return String(value || '').slice(0, 16);
 }
 
 async function load() {

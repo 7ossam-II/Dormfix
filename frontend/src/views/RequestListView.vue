@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import client from '../api/client';
+import { fmtDate } from '../utils/date';
 import { session, isAdmin } from '../stores/session';
 
 const router = useRouter();
@@ -27,9 +28,6 @@ function statusLabel(status) {
 }
 function priorityType(priority) {
   return { high: 'danger', medium: 'warning', low: 'info' }[priority] || 'info';
-}
-function fmtDate(value) {
-  return String(value || '').slice(0, 16);
 }
 
 // Only non-empty filters go into the query string; the server does the filtering.
@@ -130,7 +128,7 @@ onMounted(async () => {
             <el-space :size="8" wrap>
               <el-button link type="primary" size="small" @click="router.push(`/requests/${row.id}`)">View</el-button>
               <el-button v-if="canEdit(row)" link type="primary" size="small" @click="router.push(`/requests/${row.id}/edit`)">Edit</el-button>
-              <el-button link type="danger" size="small" @click="remove(row)">{{ isAdmin ? 'Delete' : 'Cancel' }}</el-button>
+              <el-button v-if="isAdmin || row.status === 'pending'" link type="danger" size="small" @click="remove(row)">{{ isAdmin ? 'Delete' : 'Cancel' }}</el-button>
             </el-space>
           </template>
         </el-table-column>

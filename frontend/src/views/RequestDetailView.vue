@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import client from '../api/client';
+import { fmtDate } from '../utils/date';
 import { session, isAdmin } from '../stores/session';
 
 const route = useRoute();
@@ -29,9 +30,6 @@ function statusLabel(status) {
 }
 function priorityType(priority) {
   return { high: 'danger', medium: 'warning', low: 'info' }[priority] || 'info';
-}
-function fmtDate(value) {
-  return String(value || '').slice(0, 16);
 }
 
 const canEdit = computed(
