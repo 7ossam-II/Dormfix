@@ -90,9 +90,7 @@ async function deleteBuilding(building) {
     await loadBuildings();
     loadRooms();
   } catch {
-    // Refused (still has rooms): fall back to the first building.
-    selectedBuilding.value = buildings.value[0]?.id ?? null;
-    loadRooms();
+    // Refused (still has rooms): keep the selected building so the admin stays in context.
   }
 }
 
@@ -125,9 +123,7 @@ async function deleteRoom(room) {
     loadRooms();
     loadBuildings();
   } catch {
-    // Refused (a request still uses this room): fall back to the first building.
-    selectedBuilding.value = buildings.value[0]?.id ?? null;
-    loadRooms();
+    // Refused (a request still uses this room): keep the selected building.
   }
 }
 
